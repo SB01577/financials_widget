@@ -13,7 +13,7 @@ Dieses Dokument ist das persistente Gedächtnis des Projekts. Jede Session liest
 
 ## Meilensteine (je ein Session-Block)
 - [~] M0 Projektgerüst: Gradle, Manifest, Build-Check, CI-Workflow für Debug-APK (Dateien geschrieben, CI-Build noch nicht verifiziert)
-- [ ] M1 Datenschicht: CSV-Parser, Datenmodell, Unit-Tests
+- [~] M1 Datenschicht: CSV-Parser, Datenmodell, Unit-Tests (geschrieben in `data/CsvParser.kt` + `CsvParserTest.kt`, CI-Verifikation offen)
 - [ ] M2 Sync: GitHub-Abruf (raw URL), lokaler Cache, tägliche WorkManager-Aufgabe
 - [ ] M3 Chart-Renderer: Bitmap mit zwei Y-Achsen, Zeitfenster, Y-Zoom, Unit-Tests der Zoom-Mathematik
 - [ ] M4 Glance-Widget: Bitmap, Buttons, Zustand, Tap öffnet Activity
@@ -23,3 +23,4 @@ Dieses Dokument ist das persistente Gedächtnis des Projekts. Jede Session liest
 ## Session-Log
 - Session 1: Planung, CSV-Format geprüft, dieses Dokument angelegt.
 - Session 2 (M0): Gerüst angelegt (AGP 8.7.3, Kotlin 2.0.21, Gradle 8.10.2, compileSdk 35, minSdk 26, Compose BOM 2024.10.01, Glance 1.1.1, WorkManager 2.9.1). Workflow `.github/workflows/android.yml`. Lokal ist kein Build möglich: `dl.google.com` ist in der Agent-Umgebung gesperrt und es gibt nur JDK 27. Verifikation erfolgt nur über GitHub Actions. Nächster Schritt: CI-Lauf prüfen (`gh run list`), dann M0 abhaken und M1 starten.
+- Session 2 (M1): CsvParser (STRICT-Datumsparsing, sortiert aufsteigend, Duplikate: letzte Zeile gewinnt, defekte Zeilen werden übersprungen). CI-Lauf 52856010559 hing >10 min auf 'queued' (evtl. Actions/Runner-Problem im Repo).
