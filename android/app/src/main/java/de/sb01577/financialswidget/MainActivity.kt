@@ -1,6 +1,7 @@
 package de.sb01577.financialswidget
 
 import android.os.Bundle
+import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Column
@@ -27,6 +28,9 @@ class MainActivity : ComponentActivity() {
                 Column(Modifier.padding(24.dp)) {
                     Text("Financials Widget")
                     Text("Gecachte Datenpunkte: $count")
+                    Button(onClick = {
+                        startActivity(Intent(this@MainActivity, DetailActivity::class.java))
+                    }) { Text("Chart öffnen") }
                     Button(onClick = {
                         SyncWorker.syncNow(this@MainActivity)
                         count = marketRepository().loadCached().size

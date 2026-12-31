@@ -27,6 +27,16 @@ data class ChartColors(
 
 /** Draws S&P 500 (left axis) and VIX (right axis) over time for a viewport. Pure drawing, no state. */
 object ChartRenderer {
+    data class PlotBounds(val left: Float, val top: Float, val right: Float, val bottom: Float)
+
+    /** Plot area inside the axis labels; also used by the detail view to map touches to time. */
+    fun plotBounds(width: Int, height: Int, density: Float) = PlotBounds(
+        left = 44f * density,
+        top = 10f * density,
+        right = width - 40f * density,
+        bottom = height - 22f * density,
+    )
+
     fun render(
         points: List<MarketPoint>,
         viewport: ChartViewport,
@@ -56,10 +66,7 @@ object ChartRenderer {
             textSize = 11f * density
             color = colors.text
         }
-        val left = 44f * density
-        val right = width - 40f * density
-        val top = 10f * density
-        val bottom = height - 22f * density
+        val (left, top, right, bottom) = plotBounds(width, height, density)
         if (visible.isEmpty() || right <= left || bottom <= top) {
             textPaint.textAlign = Paint.Align.CENTER
             canvas.drawText("Keine Daten", width / 2f, height / 2f, textPaint)

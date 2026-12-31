@@ -34,7 +34,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
-import de.sb01577.financialswidget.MainActivity
+import de.sb01577.financialswidget.DetailActivity
 import de.sb01577.financialswidget.chart.ChartColors
 import de.sb01577.financialswidget.chart.ChartMath
 import de.sb01577.financialswidget.chart.ChartRenderer
@@ -70,7 +70,7 @@ class FinancialsWidget : GlanceAppWidget() {
                 contentDescription = "S&P 500 und VIX",
                 contentScale = ContentScale.FillBounds,
                 modifier = GlanceModifier.fillMaxWidth().height(chartSize.height)
-                    .clickable(actionStartActivity(Intent(context, MainActivity::class.java))),
+                    .clickable(actionStartActivity(Intent(context, DetailActivity::class.java))),
             )
             ControlRow(window)
         }

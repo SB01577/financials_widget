@@ -76,6 +76,25 @@ class ChartMathTest {
     }
 
     @Test
+    fun nearestPicksClosestPointByTime() {
+        val a = ChartMath.epochSec(points[0])
+        val b = ChartMath.epochSec(points[1])
+        assertEquals(points[0], ChartMath.nearest(points, a - 100))
+        assertEquals(points[0], ChartMath.nearest(points, a + (b - a) / 3))
+        assertEquals(points[1], ChartMath.nearest(points, a + (b - a) * 2 / 3))
+        assertEquals(points.last(), ChartMath.nearest(points, Long.MAX_VALUE / 4))
+        assertEquals(null, ChartMath.nearest(emptyList(), 0))
+    }
+
+    @Test
+    fun secAtPixelMapsPlotEdgesToViewportEdges() {
+        val vp = ChartViewport(1000, 2000)
+        assertEquals(1000, ChartMath.secAtPixel(vp, 50f, 50f, 150f))
+        assertEquals(1500, ChartMath.secAtPixel(vp, 100f, 50f, 150f))
+        assertEquals(2000, ChartMath.secAtPixel(vp, 150f, 50f, 150f))
+    }
+
+    @Test
     fun yZoomIsLimited() {
         var vp = ChartViewport(0, 10)
         repeat(20) { vp = ChartMath.zoomY(vp, 2.0) }

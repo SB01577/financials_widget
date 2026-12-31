@@ -100,6 +100,24 @@ object ChartMath {
     fun zoomY(vp: ChartViewport, factor: Double): ChartViewport =
         vp.copy(yZoom = (vp.yZoom * factor).coerceIn(1.0, MAX_Y_ZOOM))
 
+    /** Time at a pixel x inside the plot area. */
+    fun secAtPixel(vp: ChartViewport, x: Float, left: Float, right: Float): Long =
+        vp.startSec + ((x - left) / (right - left) * (vp.endSec - vp.startSec)).toLong()
+
+    /** Nearest point by time in an ascending list, or null if empty. */
+    fun nearest(points: List<MarketPoint>, sec: Long): MarketPoint? {
+        if (points.isEmpty()) return null
+        var lo = 0
+        var hi = points.size - 1
+        while (lo < hi) {
+            val mid = (lo + hi) / 2
+            if (epochSec(points[mid]) < sec) lo = mid + 1 else hi = mid
+        }
+        val after = points[lo]
+        val before = points.getOrNull(lo - 1) ?: return after
+        return if (abs(epochSec(after) - sec) < abs(sec - epochSec(before))) after else before
+    }
+
     private fun clampX(vp: ChartViewport, start: Long, span: Long, dataStart: Long, dataEnd: Long): ChartViewport {
         val s = start.coerceIn(dataStart, maxOf(dataStart, dataEnd - span))
         return vp.copy(startSec = s, endSec = s + span)
