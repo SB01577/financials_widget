@@ -1,6 +1,7 @@
 package de.sb01577.financialswidget.widget
 
 import android.content.Context
+import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpSize
@@ -58,7 +59,8 @@ class FinancialsWidget : GlanceAppWidget() {
     @Composable
     private fun Content(points: List<MarketPoint>, window: TimeWindow, yZoom: Double) {
         val size = LocalSize.current
-        val density = LocalContext.current.resources.displayMetrics.density
+        val context = LocalContext.current
+        val density = context.resources.displayMetrics.density
         val chartSize = DpSize(size.width, (size.height - BUTTON_ROW_HEIGHT).coerceAtLeast(40.dp))
 
         Column(GlanceModifier.fillMaxSize().background(ColorProvider(BACKGROUND))) {
@@ -68,7 +70,7 @@ class FinancialsWidget : GlanceAppWidget() {
                 contentDescription = "S&P 500 und VIX",
                 contentScale = ContentScale.FillBounds,
                 modifier = GlanceModifier.fillMaxWidth().height(chartSize.height)
-                    .clickable(actionStartActivity<MainActivity>()),
+                    .clickable(actionStartActivity(Intent(context, MainActivity::class.java))),
             )
             ControlRow(window)
         }
