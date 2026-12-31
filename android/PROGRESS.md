@@ -15,7 +15,7 @@ Dieses Dokument ist das persistente Gedächtnis des Projekts. Jede Session liest
 - [x] M0 Projektgerüst: Gradle, Manifest, CI-Workflow für Debug-APK (CI grün)
 - [x] M1 Datenschicht: CSV-Parser, Datenmodell, Unit-Tests (CI grün: Unit-Tests + assembleDebug)
 - [x] M2 Sync: raw-URL-Abruf, Cache, tägliche WorkManager-Aufgabe (CI grün)
-- [~] M3 Chart-Renderer: ChartMath (Zeitfenster, Y-Zoom, Ticks, zoomX/panX) + ChartRenderer (Canvas, 2 Y-Achsen); Unit-Tests für ChartMath (CI offen)
+- [x] M3 Chart-Renderer: ChartMath (Zeitfenster, Y-Zoom, Ticks, zoomX/panX) + ChartRenderer (Canvas, 2 Y-Achsen); Unit-Tests für ChartMath (CI grün)
 - [ ] M4 Glance-Widget: Bitmap, Buttons, Zustand, Tap öffnet Activity
 - [ ] M5 Detail-Activity: Pinch-Zoom X und Y, Pan, Crosshair
 - [ ] M6 Feinschliff: Fehlerzustände, Dark Mode, README mit Installationsanleitung
