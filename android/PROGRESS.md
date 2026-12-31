@@ -17,8 +17,8 @@ Dieses Dokument ist das persistente Gedächtnis des Projekts. Jede Session liest
 - [x] M2 Sync: raw-URL-Abruf, Cache, tägliche WorkManager-Aufgabe (CI grün)
 - [x] M3 Chart-Renderer: ChartMath (Zeitfenster, Y-Zoom, Ticks, zoomX/panX) + ChartRenderer (Canvas, 2 Y-Achsen); Unit-Tests für ChartMath (CI grün)
 - [x] M4 Glance-Widget: Bitmap, Buttons (1M 3M 6M 1J Max Y+ Y- Reset), Zustand in SharedPreferences, Tap öffnet MainActivity, Update nach Sync (CI grün)
-- [~] M5 Detail-Activity (DetailActivity.kt): Pinch-Zoom X und Y getrennt (Fingerabstand), 1-Finger-Pan, Tap = Crosshair + Werte, Buttons; Widget-Tap öffnet sie (CI offen)
-- [ ] M6 Feinschliff: Fehlerzustände, Dark Mode, README mit Installationsanleitung
+- [x] M5 Detail-Activity (DetailActivity.kt): Pinch-Zoom X und Y getrennt (Fingerabstand), 1-Finger-Pan, Tap = Crosshair + Werte, Buttons; Widget-Tap öffnet sie (CI grün)
+- [~] M6 Feinschliff: Sync-Status in der App, Widget lädt Daten beim ersten Hinzufügen, README (CI offen)
 
 ## Session-Log
 - Session 1: Planung, CSV-Format geprüft, dieses Dokument angelegt.
