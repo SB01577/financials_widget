@@ -20,6 +20,8 @@
         <activity
             android:name=".DetailActivity"
             android:exported="false" />
+
+        <receiver
             android:name=".widget.FinancialsWidgetReceiver"
             android:exported="true">
             <intent-filter>
