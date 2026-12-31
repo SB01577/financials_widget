@@ -14,7 +14,7 @@ Dieses Dokument ist das persistente Gedächtnis des Projekts. Jede Session liest
 ## Meilensteine (je ein Session-Block)
 - [x] M0 Projektgerüst: Gradle, Manifest, CI-Workflow für Debug-APK (CI grün)
 - [x] M1 Datenschicht: CSV-Parser, Datenmodell, Unit-Tests (CI grün: Unit-Tests + assembleDebug)
-- [~] M2 Sync: raw-URL-Abruf, Cache, tägliche WorkManager-Aufgabe (geschrieben, CI offen)
+- [x] M2 Sync: raw-URL-Abruf, Cache, tägliche WorkManager-Aufgabe (CI grün)
 - [ ] M3 Chart-Renderer: Bitmap mit zwei Y-Achsen, Zeitfenster, Y-Zoom, Unit-Tests der Zoom-Mathematik
 - [ ] M4 Glance-Widget: Bitmap, Buttons, Zustand, Tap öffnet Activity
 - [ ] M5 Detail-Activity: Pinch-Zoom X und Y, Pan, Crosshair
