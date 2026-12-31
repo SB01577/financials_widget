@@ -9,14 +9,19 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import androidx.glance.appwidget.updateAll
+import de.sb01577.financialswidget.widget.FinancialsWidget
 import java.io.File
 import java.util.concurrent.TimeUnit
 
 fun Context.marketRepository() = MarketRepository(File(filesDir, "market.csv"))
 
 class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
-    override suspend fun doWork(): Result =
-        if (applicationContext.marketRepository().refresh().isSuccess) Result.success() else Result.retry()
+    override suspend fun doWork(): Result {
+        if (applicationContext.marketRepository().refresh().isFailure) return Result.retry()
+        FinancialsWidget().updateAll(applicationContext)
+        return Result.success()
+    }
 
     companion object {
         private const val PERIODIC = "market-sync-daily"

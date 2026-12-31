@@ -16,7 +16,7 @@ Dieses Dokument ist das persistente Gedächtnis des Projekts. Jede Session liest
 - [x] M1 Datenschicht: CSV-Parser, Datenmodell, Unit-Tests (CI grün: Unit-Tests + assembleDebug)
 - [x] M2 Sync: raw-URL-Abruf, Cache, tägliche WorkManager-Aufgabe (CI grün)
 - [x] M3 Chart-Renderer: ChartMath (Zeitfenster, Y-Zoom, Ticks, zoomX/panX) + ChartRenderer (Canvas, 2 Y-Achsen); Unit-Tests für ChartMath (CI grün)
-- [ ] M4 Glance-Widget: Bitmap, Buttons, Zustand, Tap öffnet Activity
+- [~] M4 Glance-Widget: Bitmap, Buttons (1M 3M 6M 1J Max Y+ Y- Reset), Zustand in SharedPreferences, Tap öffnet MainActivity, Update nach Sync (CI offen)
 - [ ] M5 Detail-Activity: Pinch-Zoom X und Y, Pan, Crosshair
 - [ ] M6 Feinschliff: Fehlerzustände, Dark Mode, README mit Installationsanleitung
 
@@ -26,3 +26,4 @@ Dieses Dokument ist das persistente Gedächtnis des Projekts. Jede Session liest
 - Session 2 (M1): CsvParser (STRICT-Datumsparsing, sortiert aufsteigend, Duplikate: letzte Zeile gewinnt, defekte Zeilen werden übersprungen). CI-Lauf 52856010559 hing >10 min auf 'queued' (evtl. Actions/Runner-Problem im Repo).
 - Session 2 (M2): MarketRepository (Cache atomar via .tmp, ungültiger Download überschreibt Cache nie), SyncWorker (täglich, Netzwerk-Constraint, retry bei Fehler), MainActivity mit Jetzt-aktualisieren-Button. TODO M6: Anzeige der Datenpunkte aktualisiert sich erst nach erneutem Öffnen (Worker ist asynchron). CI grün für M0/M1.
 - Session 3 (M3): chart/ChartMath.kt (rein, getestet; ChartViewport = startSec/endSec UTC + yZoom, Y-Zoom wirkt auf beide Achsen gleich, MAX_Y_ZOOM 8) und chart/ChartRenderer.kt (render(points, viewport, w, h, colors, density) -> Bitmap; nicht unit-getestet, braucht Android). M5 nutzt zoomX/panX/zoomY direkt. M2 CI grün (Lauf musste per 'gh run rerun' neu gestartet werden). Commits brauchen den Co-authored-by-Trailer.
+- Session 4 (M4): widget\/ (FinancialsWidget, Receiver, WidgetActions, WidgetPrefs), res\/xml\/financials_widget_info.xml, Receiver im Manifest. Zustand pro Gerät (nicht pro Widget-Instanz). Tap auf Chart startet aktuell MainActivity; in M5 auf Detail-Activity umstellen.
